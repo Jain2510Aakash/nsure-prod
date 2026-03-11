@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Class_of_Business__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>created 20230502 by media.monks core build - links the product to the insurer on the Class of Risk object</description>
+    <label>Class of Business</label>
+    <referenceTo>Product2</referenceTo>
+    <relationshipLabel>Insurer Class of Risk</relationshipLabel>
+    <relationshipName>Insurer_Class_of_Risk</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

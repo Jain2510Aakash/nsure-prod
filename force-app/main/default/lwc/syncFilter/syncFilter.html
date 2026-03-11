@@ -1,0 +1,32 @@
+<template>
+    <div class="row">
+        <lightning-input type="datetime" 
+                         label="Created From Date"
+                         value={createdFrom}
+                         onchange={handleChange}
+                         data-id="from" required>
+        </lightning-input>
+
+        <lightning-input type="datetime" 
+                         label="Created To Date"
+                         value={createdTo}
+                         onchange={handleChange}
+                         data-id="to" required>
+        </lightning-input>
+
+        <lightning-combobox 
+            label="Select Object"
+            value={selectedObject}
+            options={objectOptions}
+            onchange={handleChange}
+            data-id="object" required>
+        </lightning-combobox>
+    </div>
+
+    <div class="button-row">
+        <lightning-button label="Sync Now" 
+                          variant="brand"
+                          onclick={handleSync}>
+        </lightning-button>
+    </div>
+</template>

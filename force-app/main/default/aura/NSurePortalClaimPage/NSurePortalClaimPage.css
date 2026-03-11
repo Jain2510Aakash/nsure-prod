@@ -1,0 +1,30 @@
+.THIS {
+}
+
+@font-face
+{
+    font-family:'Inter-Regular';
+    src:url(/resource/NSurePortalInterRegular);
+}
+
+@font-face
+{
+    font-family:'Inter-SemiBold';
+    src:url(/resource/NSurePortalInterSemiBold);
+}
+
+.THIS .claimform .form-popup label
+{
+    font-size: 16px;
+    font-family: 'Inter-semibold';
+    color: #3172F7;
+   float: unset; 
+    margin-top: 25px;
+    padding-left: 0px;
+}
+
+@media (min-width: 48em){
+   .THIS.slds-form-element_horizontal .slds-form-element__control{
+             padding-left: 0%;
+    }
+}

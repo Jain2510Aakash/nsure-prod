@@ -1,0 +1,314 @@
+<aura:component implements ="forceCommunity:availableForAllPageTypes" access="GLOBAL" controller="AutomobileWelcomeScreenCtrl">
+    <ltng:require styles="{!$Resource.NSurePortalAllCSS}"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="Claims" type="Claim[]" />
+    <aura:attribute name="status" type="List"  />
+    <aura:attribute name="claimType" type="List"  />
+    <aura:attribute name="lossType" type="List"  />
+    <aura:attribute name="default_contact" type="Contact" />
+    <aura:attribute name="claim_detail" type="Claim" />
+    <aura:attribute name="InsurancePolicies" type="InsurancePolicy[]" />
+    <lightning:navigation aura:id="navService"/>
+    <section class="claims">
+        <h2>Claims</h2>
+        <button class="log-claim" onclick="{!c.claimPopupShow}">Log a claim</button>
+        <button class="log-support" onclick="{!c.openSupport}">Get Support</button>
+    </section>
+    <section class="new-table suport-table">
+        <h2> Your Claims</h2>
+        
+        <table id="customers">
+            <tr>
+                <th>Claims#</th>
+                <th>Claims Type</th>
+                <th>Claims Status</th>
+                <th>Policy Number</th>
+                <th>Contact </th>
+                <th>Summary</th>
+            </tr>
+            <aura:iteration items="{!v.Claims}" var="item">
+                <tr>
+                    <td><a href="#" data-id ="{!item.Id}" onclick="{!c.showClaimDetail}">{!item.Name}</a></td>
+                    <td>{!item.ClaimType}</td>
+                    <td>{!item.Status}</td>
+                    <td>{!item.PolicyNumber.Name}</td>
+                    <td>{!item.Account.Name}</td>
+                    <td>{!item.Summary}</td>
+                </tr>
+            </aura:iteration>
+            
+        </table>
+    </section>
+    <section aura:id= "from-popup" class="form-popup claimform">
+        <div class="form">            
+            
+            <a href="#" class="cross" onclick="{!c.claimPopupHide}">x</a>
+            <h2>Log a claim</h2>
+            
+            <div class="slds-grid slds-wrap slds-gutters slds-align_absolute-center">
+                
+                
+                
+                
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                    
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="policy">Insurance Policy</label>
+                        <div class="slds-form-element__control">
+                            <div class="slds-select_container">
+                                <select class="slds-select" aura:id='policy'>
+                                    <option value="">Select…</option>
+                                    <aura:iteration items="{!v.InsurancePolicies}" var="item">
+                                        <option value="{!item.Id}"> {!item.Name}</option>
+                                    </aura:iteration>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                    
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="form-element-01">Account</label>
+                        <div class="slds-form-element__control">
+                            <input type="text" id="form-element-02" class="slds-input" disabled="true" value="{!v.default_contact.Account.Name}"/>
+                            
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                    
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="claimReason">Claim Reason</label>
+                        <div class="slds-form-element__control">
+                            <input type="text" class="slds-input" aura:id='claimReason'/>
+                            
+                        </div>
+                    </div>
+                    
+                </div>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                    
+                    
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="claimtype">Claim Type</label>
+                        <div class="slds-form-element__control">
+                            <div class="slds-select_container">
+                                <select class="slds-select" disabled="" aura:id="claimtype">
+                                     <option value="">Select…</option>
+                                    <aura:iteration items="{!v.claimType}" var="item">
+                                        <option value="{!item}"> {!item}</option>
+                                        
+                                    </aura:iteration>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+                    
+                </div>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                    
+                    
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="estAmount">Estimated Amount</label>
+                        <div class="slds-form-element__control">
+                            <input type="text"  class="slds-input" aura:id='estAmount'/>
+                            
+                        </div>
+                    </div>
+                    
+                    
+                    
+                </div>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                    
+                    
+                    
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="lossType">Loss Type</label>
+                        <div class="slds-form-element__control">
+                            <div class="slds-select_container">
+                                <select class="slds-select" disabled="" aura:id="lossType">
+                                     <option value="">Select…</option>
+                                    <aura:iteration items="{!v.lossType}" var="item">
+                                        <option value="{!item}"> {!item}</option>
+                                        
+                                    </aura:iteration>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+                    
+                </div>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                    
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="subjectDetail">Subject of loss details</label>
+                        <div class="slds-form-element__control">
+                            <input type="text"  class="slds-input" aura:id='subjectDetail'/>
+                            
+                        </div>
+                    </div>
+                    
+                    
+                </div>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                    
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="couseDetail">Cause of Loss details</label>
+                        <div class="slds-form-element__control">
+                            <input type="text"  class="slds-input" aura:id='couseDetail'/>
+                            
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                    
+                    <label for="lossDate">Loss Date</label>
+                    <input type="datetime-local" name="birthdaytime" aura:id='lossDate'> </input>
+                </div>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                    <label for="reportDate">Report Date</label>
+                    <input type="datetime-local"  name="birthdaytime" aura:id='reportDate'> </input>
+                    
+                </div>
+            </div>
+            <lightning:button label="Confirm" onclick="{!c.saveClaim}"/>
+            
+            
+            
+            
+        </div>
+    </section>
+
+    <section aura:id= "claimdetails" class="form-popup claimform ticket-detail">
+        <div class="form">
+            <a href="#" class="cross" onclick="{!c.hideClaimDetail}">x</a>
+            <h2>Claim Detail</h2>
+            <div class="slds-grid slds-wrap slds-gutters slds-align_absolute-center">
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="claim_status">Status</label>
+                        <div class="slds-form-element__control">
+                            <input type="text" class="slds-input" aura:id='claim_status' disabled="true" value="{!v.claim_detail.Status}"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="claim_type">Account</label>
+                            <div class="slds-form-element__control">
+                                <input type="text" class="slds-input" aura:id='claim_account' value="{!v.claim_detail.Account.Name}" disabled="true"/>
+                            </div>
+                        </div>
+                </div>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="claim_reason">Claim Reason</label>
+                            <div class="slds-form-element__control">
+                                <input type="text" class="slds-input" aura:id='claim_reason' value="{!v.claim_detail.ClaimReason}" disabled="true"/>
+                            </div>
+                        </div>
+                </div>
+
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="claim_type">Claim Type</label>
+                            <div class="slds-form-element__control">
+                                <input type="text" class="slds-input" aura:id='claim_type' value="{!v.claim_detail.ClaimType}" disabled="true"/>
+                            </div>
+                        </div>
+                </div>
+                <!--<div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="policyType">Dated</label>
+                            <div class="slds-form-element__control">
+                                <input type="datetime-local" class="slds-input" aura:id='casedate' disabled="true" value="{!v.casedetail.CreatedDate}"/>
+                            </div>
+                        </div>
+                </div>-->
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="claim_est_amount">Estimated Amount</label>
+                            <div class="slds-form-element__control">
+                                <input type="number" class="slds-input" aura:id='claim_est_amount' value="{!v.claim_detail.EstimatedAmount}" disabled="true"/>
+                            </div>
+                        </div>
+                </div>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="claim_loss_type">Loss Type</label>
+                            <div class="slds-form-element__control">
+                                <input type="text" class="slds-input" aura:id='claim_loss_type' value="{!v.claim_detail.LossType}" disabled="true"/>
+                            </div>
+                        </div>
+                </div>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="claim_subject_details">Subject of loss details</label>
+                            <div class="slds-form-element__control">
+                                <input type="text" class="slds-input" aura:id='claim_subject_details' value="{!v.claim_detail.mm_Subject_Of_Loss_Details__c}" disabled="true"/>
+                            </div>
+                        </div>
+                </div>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="claim_cause_details">Cause of Loss details</label>
+                            <div class="slds-form-element__control">
+                                <input type="text" class="slds-input" aura:id='claim_cause_details' value="{!v.claim_detail.mm_Cause_Of_Loss_Details__c}" disabled="true"/>
+                            </div>
+                        </div>
+                </div>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="claim_lose_date">Loss Date</label>
+                            <div class="slds-form-element__control">
+                                <input type="datetime-local" class="slds-input" aura:id='claim_lose_date' value="{!v.claim_detail.LossDate}" disabled="true"/>
+                            </div>
+                        </div>
+                </div>
+
+                 <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <!--<div class="slds-form-element">
+                            <label class="slds-form-element__label" for="claim_report_date">Report Date</label>
+                            <div class="slds-form-element__control">
+                                <input type="datetime-local" class="slds-input" aura:id='claim_report_date' value="{!v.claim_detail.ReportDate}" disabled="true"/>
+                            </div>
+                        </div>-->
+                </div>
+                
+                
+            </div>
+        </div>
+    </section>
+</aura:component>

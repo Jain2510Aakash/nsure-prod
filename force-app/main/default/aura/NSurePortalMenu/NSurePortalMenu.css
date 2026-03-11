@@ -1,0 +1,23 @@
+.THIS {
+}
+
+@font-face
+{
+    font-family:'Inter-Regular';
+    src:url(/resource/NSurePortalInterRegular);
+}
+
+
+@font-face
+{
+    font-family:'Inter-SemiBold';
+    src:url(/resource/NSurePortalInterSemiBold);
+}
+
+.THIS.Home-banner{
+    background: url(/resource/NSurePortalBackBanner);
+    background-size: cover;
+    background-repeat: no-repeat;
+    padding: 0px 0px 142px 0px;
+    background-position: center;
+}

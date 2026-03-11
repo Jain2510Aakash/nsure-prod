@@ -1,0 +1,44 @@
+<aura:component access="GLOBAL" implements ="forceCommunity:availableForAllPageTypes" controller="AutomoblieFormController" >
+    <aura:attribute name="activeSections" type="List" default="[]" />
+    
+    <aura:attribute name="CustomerProperty" type="CustomerProperty" />
+    <aura:attribute name="Account" type="Contact" />
+    <aura:handler name = "init" value = "{!this}" action = "{!c.onInit}"/>
+    
+    <lightning:accordion class="Accordion"
+        allowMultipleSectionsOpen="true"
+        onsectiontoggle="{! c.handleSectionToggle }"
+        activeSectionName="{! v.activeSections }"
+    >
+        <lightning:accordionSection name="A" label="Customer Detail">
+            
+            <aura:set attribute="body">
+                <lightning:input label="Name" value="{!v.Account.LastName}"/>
+                <lightning:input label="Phone" type="tel" value="{!v.Account.Phone}"/>
+                <lightning:input label="Email" type="email" value="{!v.Account.Email}"/>
+               
+            </aura:set>
+        </lightning:accordionSection>
+        <lightning:accordionSection name="B" label="Purchase Details" >
+             <aura:set attribute="body">
+                 <lightning:input label="Purchase date of vehicle" type="date" value="{!v.CustomerProperty.PurchaseDate}"/>
+            <lightning:input label="Purchase price of vehicle"  value="{!v.CustomerProperty.PurchasePrice}"/>
+                 </aura:set>
+        </lightning:accordionSection>
+        <lightning:accordionSection name="C" label="Vehicle Details">
+                <lightning:input label="Vehicle 1 - Rego Number" value="{!v.CustomerProperty.RegistrationNumber}"/>
+            <lightning:input label="Vehicle 1 - Engine Number" value="{!v.CustomerProperty.mm_Engine_Number__c}"/>
+            <lightning:input label="Vehicle 1 - Vin Number" value="{!v.CustomerProperty.Vin}"/>
+            
+        </lightning:accordionSection>
+    </lightning:accordion>
+    
+    <lightning:button type="submit" class="btn" name="Submit" label="Submit" onclick="{!c.updateCustomProperty}">
+    </lightning:button>
+    
+    <div class="Message" style="display:none;">
+        <span style="font-size:16px;color:rgb(1 68 134);">
+                   You will receive a QUOTE via email shortly.</span>
+    </div>
+    
+</aura:component>

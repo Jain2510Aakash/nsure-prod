@@ -1,0 +1,19 @@
+.THIS {
+}
+
+@font-face
+{
+    font-family:'Inter-Regular';
+    src:url(/resource/NSurePortalInterRegular);
+}
+
+@font-face
+{
+    font-family:'Inter-SemiBold';
+    src:url(/resource/NSurePortalInterSemiBold);
+}
+
+@font-face {
+    font-family: Inter-Bold;
+    src: url(/resource/NSurePortalInterBold);
+}

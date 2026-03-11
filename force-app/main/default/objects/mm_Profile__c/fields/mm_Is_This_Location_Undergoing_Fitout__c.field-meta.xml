@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>mm_Is_This_Location_Undergoing_Fitout__c</fullName>
+    <defaultValue>false</defaultValue>
+    <label>Is This Location Undergoing Fitout</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>mm_Premium__c</fullName>
+    <description>changed help text 2024 10 25 to &quot;Gross Premium Client to Pay&quot;</description>
+    <inlineHelpText>Gross Premium Client to Pay</inlineHelpText>
+    <label>Gross Premium</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

@@ -1,0 +1,232 @@
+<aura:component implements ="forceCommunity:availableForAllPageTypes" access="GLOBAL" controller="AutomobileWelcomeScreenCtrl">
+    <ltng:require styles="{!$Resource.NSurePortalAllCSS}"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="default_contact" type="Contact"/>
+    <aura:attribute name="contacts" type="Contact[]" />
+    <aura:attribute name="contact_detail" type="Contact" />
+    <aura:attribute name="contact_id" type="String" />
+    <div class="main-container policy-page">
+
+        <section class="form-popup Acount-page">
+            <div class="form">
+                   <h2>Account Details</h2>
+                  <div class="new-input">
+                   <div class="input-box">
+                    
+                   <label>Account Name</label>
+                   <input type="text" disabled="true" name="accountName" class="left-input"  value="{!v.default_contact.Account.Name}"/><br/>
+
+                   </div>
+                   <div class="input-box-2">
+                   <label>Email</label>
+                   <input type="Email" name="Email" disabled="true" class="left-input" aura:id='account_email' value="{!v.default_contact.Email}" /><br/>
+               </div>
+            </div>
+                  
+            <div class="new-input">
+               <div class="input-box">
+                   <label>DOB</label>
+                   
+                   <input type="date" name="account_dob" aura:id='account_dob' value="{!v.default_contact.Birthdate}"/>  
+                </div>
+                   <div class="input-box-2">
+                   <label>Address</label>
+                   <input type="text"  name="address" value="{!v.default_contact.Addressee__c}" aura:id='account_address'/>
+               </div>
+         </div>
+         <div class="new-input">
+               <div class="input-box">
+                   <label>Nature Of Business</label>
+                   <input type="text" name="business" class="left-input" aura:id='account_business' value="{!v.default_contact.Account.mm_Nature_Of_Business__c}"/><br/>
+                   </div>
+                   <div class="input-box-2">
+                   <label>Entity Name</label>
+                   <input type="text"  name="entityName" aura:id='account_entity_name' value="{!v.default_contact.Account.mm_Entity_Name__c}"/>
+               </div>
+             </div>
+                <button type="button" class="account-update-button" onclick="{!c.updateAccount}">Update</button>
+                
+            </div>
+            <img src="{!$Resource.NSurePortalAccountImage}" />
+           </section>
+           <section class="new-table Acount-page-table">
+
+                <h2>Authorised Contacts</h2>
+                <button type="button" class="portal-user-button" onclick="{!c.showPortalUser}">Create Contact</button>
+           
+
+            <div class="account-table-scroll">
+            <table id="customers">
+                <tr>
+                    <th>NAME </th>
+                    <th>EMAIL</th>
+                    <th>MOBILE</th>
+                    <th>PHONE</th>
+                    <th>DOB</th>
+                    <th>TYPE</th>
+                    
+                </tr>
+                <aura:iteration items="{!v.contacts}" var="item">
+                    <tr>
+                        <td><a href="#" data-id ="{!item.Id}" onclick="{!c.showContactDetail}">{!item.Name}</a></td>
+                        <td>{!item.Email}</td>
+                        <td>{!item.MobilePhone}</td>
+                        <td>{!item.Phone}</td>
+                        <td><ui:outputDate value="{!item.Birthdate}"/></td>
+                        <td>{!item.RecordType.Name}</td>
+                    
+                    </tr>
+                </aura:iteration>
+            </table>
+        </div>
+       
+           
+        </section> 
+        
+    </div>
+    <section aura:id= "contactdetails" class="form-popup claimform ticket-detail">
+        <div class="form">
+            <a href="#" class="cross" onclick="{!c.hideContactDetail}">x</a>
+            <h2>Contact Detail</h2>
+            <div class="slds-grid slds-wrap slds-gutters slds-align_absolute-center">
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="firstname">First Name</label>
+                        <div class="slds-form-element__control">
+                            <input type="text" class="slds-input" aura:id='firstname' value="{!v.contact_detail.FirstName}"/>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="lastname">Last Name</label>
+                            <div class="slds-form-element__control">
+                                <input type="text" class="slds-input" aura:id='lastname' value="{!v.contact_detail.LastName}" />
+                            </div>
+                        </div>
+                </div>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="mobile">Mobile</label>
+                            <div class="slds-form-element__control">
+                                <input type="text" class="slds-input" aura:id='mobile' value="{!v.contact_detail.MobilePhone}"/>
+                            </div>
+                        </div>
+                </div>
+                <!--<div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="policyType">Dated</label>
+                            <div class="slds-form-element__control">
+                                <input type="datetime-local" class="slds-input" aura:id='casedate' disabled="true" value="{!v.casedetail.CreatedDate}"/>
+                            </div>
+                        </div>
+                </div>-->
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="phone">Phone</label>
+                            <div class="slds-form-element__control">
+                                <input type="text" class="slds-input" aura:id='phone' value="{!v.contact_detail.Phone}"/>
+                            </div>
+                        </div>
+                </div>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="birthday">Birthday</label>
+                            <div class="slds-form-element__control">
+                                <input type="date" class="slds-input" aura:id='birthday' value="{!v.contact_detail.Birthdate}"/>
+                            </div>
+                        </div>
+                </div>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                            
+                </div>
+
+            </div>
+            <lightning:button label="Confirm" onclick="{!c.saveContact}"/>
+        </div>
+    </section>
+
+    <!--Portal User Creation-->
+    <section aura:id= "portaluserdetails" class="form-popup claimform ticket-detail">
+        <div class="form">
+            <a href="#" class="cross" onclick="{!c.hidePortalUser}">x</a>
+            <h2>Create Contact</h2>
+            <div class="slds-grid slds-wrap slds-gutters slds-align_absolute-center">
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="userfirstname">First Name</label>
+                        <div class="slds-form-element__control">
+                            <input type="text" class="slds-input" aura:id='userfirstname' value=""/>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="userlastname">Last Name</label>
+                            <div class="slds-form-element__control">
+                                <input type="text" class="slds-input" aura:id='userlastname' value="" />
+                            </div>
+                        </div>
+                </div>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="usermobile">Mobile</label>
+                            <div class="slds-form-element__control">
+                                <input type="text" class="slds-input" aura:id='usermobile' value=""/>
+                            </div>
+                        </div>
+                </div>
+                <!--<div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="policyType">Dated</label>
+                            <div class="slds-form-element__control">
+                                <input type="datetime-local" class="slds-input" aura:id='casedate' disabled="true" value="{!v.casedetail.CreatedDate}"/>
+                            </div>
+                        </div>
+                </div>-->
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="userphone">Phone</label>
+                            <div class="slds-form-element__control">
+                                <input type="text" class="slds-input" aura:id='userphone' value=""/>
+                            </div>
+                        </div>
+                </div>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="userbirthday">Birthday</label>
+                            <div class="slds-form-element__control">
+                                <input type="date" class="slds-input" aura:id='userbirthday' value=""/>
+                            </div>
+                        </div>
+                </div>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label" for="useremail">Email</label>
+                                <div class="slds-form-element__control">
+                                    <input type="Email" class="slds-input" aura:id='useremail' value=""/>
+                                </div>
+                            </div>
+                </div>
+
+            </div>
+            <lightning:button label="Confirm" onclick="{!c.createNewPortalUser}"/>
+        </div>
+    </section>
+</aura:component>

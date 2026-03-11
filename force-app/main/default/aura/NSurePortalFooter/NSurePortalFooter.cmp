@@ -1,0 +1,8 @@
+<aura:component implements ="forceCommunity:availableForAllPageTypes" access="GLOBAL">
+	<ltng:require styles="{!$Resource.NSurePortalAllCSS}"/>
+    <section class="footer">
+        <div class="new-footer">
+            <p style="padding:15px 0px 15px 0px;">2020 Nsure Inc.All Right Reserved.</p>
+        </div>
+    </section>
+</aura:component>

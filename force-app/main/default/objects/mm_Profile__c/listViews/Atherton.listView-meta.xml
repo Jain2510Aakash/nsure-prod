@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Atherton</fullName>
+    <columns>NAME</columns>
+    <columns>mm_Account__c</columns>
+    <columns>mm_Any_Party_Have_Interest_In_Property__c</columns>
+    <columns>mm_Contact__c</columns>
+    <columns>Status__c</columns>
+    <columns>mm_Main_Street_Address__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>NAME</field>
+        <operation>contains</operation>
+        <value>ATHER</value>
+    </filters>
+    <label>Atherton</label>
+</ListView>

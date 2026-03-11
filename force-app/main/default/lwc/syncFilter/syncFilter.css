@@ -1,0 +1,21 @@
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    /* Keep spacing only on left & right sides */
+    padding: 0 20px;
+
+    /* Reduce spacing between the elements */
+    gap: 8px;
+}
+
+.row lightning-input,
+.row lightning-combobox {
+    flex: 1;   /* Makes all fields equal width */
+}
+
+.button-row {
+    margin-top: 15px;
+    text-align: center;
+}

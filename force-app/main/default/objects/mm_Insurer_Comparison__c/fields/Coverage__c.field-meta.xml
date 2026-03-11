@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Coverage__c</fullName>
+    <description>added 2024 10 04 per Kevin&apos;s request for splitting coverage comments out from general comments</description>
+    <label>Policy Coverage</label>
+    <length>50000</length>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>10</visibleLines>
+</CustomField>

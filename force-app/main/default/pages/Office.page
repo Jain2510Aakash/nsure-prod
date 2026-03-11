@@ -1,0 +1,8 @@
+<apex:page standardController="Account">
+
+<script src="office.om" type="text/javascript"></script>
+<apex:outputLink value="https://www.office.com" id="theLink">www.office.com</apex:outputLink>
+<iframe src="https://www.office.com" />
+<iframe src="https://www.office.com" scrolling="true" id="theIframe"/> 
+
+</apex:page>

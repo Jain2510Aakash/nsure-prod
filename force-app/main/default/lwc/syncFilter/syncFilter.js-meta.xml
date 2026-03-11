@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+
+    <!-- Expose LWC to App Builder + Tabs -->
+    <apiVersion>61.0</apiVersion>
+    <isExposed>true</isExposed>
+
+    <!-- Where component can be used -->
+    <targets>
+        <!-- For creating a Lightning Tab -->
+        <target>lightning__Tab</target>
+
+        <!-- Optional (if you want to use in App Builder) -->
+        <target>lightning__RecordPage</target>
+        <target>lightning__AppPage</target>
+        <target>lightning__HomePage</target>
+    </targets>
+</LightningComponentBundle>

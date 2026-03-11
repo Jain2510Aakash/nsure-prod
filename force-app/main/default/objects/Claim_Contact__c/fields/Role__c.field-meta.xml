@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Role__c</fullName>
+    <label>Role</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Underwriter</fullName>
+                <default>false</default>
+                <label>Underwriter</label>
+            </value>
+            <value>
+                <fullName>Claims Adjuster</fullName>
+                <default>false</default>
+                <label>Claims Adjuster</label>
+            </value>
+            <value>
+                <fullName>Assessor</fullName>
+                <default>false</default>
+                <label>Assessor</label>
+            </value>
+            <value>
+                <fullName>Insurer Case Manager</fullName>
+                <default>false</default>
+                <label>Insurer Case Manager</label>
+            </value>
+            <value>
+                <fullName>Insured&apos;s Solicitor Representation</fullName>
+                <default>false</default>
+                <label>Insured&apos;s Solicitor Representation</label>
+            </value>
+            <value>
+                <fullName>Builder/Repairer</fullName>
+                <default>false</default>
+                <label>Builder/Repairer</label>
+            </value>
+            <value>
+                <fullName>Insurers Building Inspector</fullName>
+                <default>false</default>
+                <label>Insurers Building Inspector</label>
+            </value>
+            <value>
+                <fullName>Panel Beater</fullName>
+                <default>false</default>
+                <label>Panel Beater</label>
+            </value>
+            <value>
+                <fullName>Strata Manager</fullName>
+                <default>false</default>
+                <label>Strata Manager</label>
+            </value>
+            <value>
+                <fullName>Third Party</fullName>
+                <default>false</default>
+                <label>Third Party</label>
+            </value>
+            <value>
+                <fullName>Claimant</fullName>
+                <default>false</default>
+                <label>Claimant</label>
+            </value>
+            <value>
+                <fullName>Other Insured</fullName>
+                <default>false</default>
+                <label>Other Insured</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

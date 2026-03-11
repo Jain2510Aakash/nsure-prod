@@ -1,0 +1,191 @@
+<aura:component implements ="forceCommunity:availableForAllPageTypes" access="GLOBAL" controller="AutomobileWelcomeScreenCtrl">
+	<ltng:require styles="{!$Resource.NSurePortalAllCSS}"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="Cases" type="Case[]" />
+    <aura:attribute name="InsurancePolicies" type="InsurancePolicy[]" />
+    <aura:attribute name="casedetail" type="Case" />
+    <aura:attribute name="claims" type="Claim[]" />
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    <section class="claims">
+            <h2>Get Support</h2>
+            <button class="log-claim" onclick="{!c.supportPopupShow}">Log a Ticket</button>
+    </section>
+
+
+        <section class="new-table suport-table">
+            <!-- <h2> Case#</h2> -->
+
+            <table id="customers">
+                <tr>
+                    <th>Case#</th>
+                    <th>Subject</th>
+                    <th>Status </th>
+                    <th>Dated</th>
+                    <th>Priority</th>
+                </tr>
+                <aura:iteration items="{!v.Cases}" var="item">
+                    <tr>
+                        <td><a href="#" data-id ="{!item.Id}" onclick="{!c.showCaseDetail}">{!item.CaseNumber}</a></td>
+                        <td>{!item.Subject}</td>
+                        <td>{!item.Status}</td>
+                        <td><ui:outputDate value="{!item.CreatedDate}"/></td>
+                        <td>{!item.Priority}</td>
+                    </tr>
+                </aura:iteration>
+                
+            </table>
+        </section>
+    <section class="form-popup support-from" aura:id= "from-popup">
+    
+   
+     <div class="form">
+            <a href="#" class="cross" onclick="{!c.supportPopupHide}">x</a>
+            <h2>Create a new ticket</h2>
+           <div class="slds-grid slds-wrap slds-gutters slds-align_absolute-center">
+          <div class="slds-col slds-size_12-of-12">
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="claim">Claim</label>
+                <div class="slds-form-element__control">
+                    <div class="slds-select_container">
+                        <select class="slds-select" aura:id='claim'>
+                            <option value="">Select…</option>
+                           <aura:iteration items="{!v.claims}" var="item">
+                                <option value="{!item.Id}"> {!item.Name}</option>
+                                
+                            </aura:iteration>
+                        </select>
+                    </div>
+                </div>
+            </div>
+                
+        </div>
+         
+ <div class="slds-col slds-size_12-of-12">
+  <div class="slds-form-element">
+    <label class="slds-form-element__label" for="insurance">Insurance Policy</label>
+    <div class="slds-form-element__control">
+        <div class="slds-select_container">
+            <select class="slds-select" aura:id='insurance'>
+                <option value="">Select…</option>
+               <aura:iteration items="{!v.InsurancePolicies}" var="item">
+                    <option value="{!item.Id}"> {!item.Name}</option>
+                    
+                </aura:iteration>
+            </select>
+        </div>
+    </div>
+</div>
+ </div>
+            <div class="slds-col slds-size_12-of-12">
+                
+     <div class="slds-form-element slds-form-element_stacked">
+    <label class="slds-form-element__label" for="description">DESCRIPTION </label>
+    <div class="slds-form-element__control">
+      <textarea id="description"  class="slds-textarea" aura:id="description"></textarea>
+    </div>
+  </div>
+                
+        </div>
+        
+         
+</div>         
+           <button name="submit" onclick="{!c.saveCase}">Confirm</button>
+           
+
+     </div>
+    
+    </section>
+
+    <section aura:id= "casedetails" class="form-popup claimform ticket-detail">
+        <div class="form">
+            <a href="#" class="cross" onclick="{!c.hideCaseDetail}">x</a>
+            <h2>Ticket Detail</h2>
+            <div class="slds-grid slds-wrap slds-gutters slds-align_absolute-center">
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="casenumber">Case #</label>
+                        <div class="slds-form-element__control">
+                            <input type="text" class="slds-input" aura:id='casenumber' disabled="true" value="{!v.casedetail.CaseNumber}"/>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="casesubject">Subject</label>
+                            <div class="slds-form-element__control">
+                                <input type="text" class="slds-input" aura:id='casesubject' value="{!v.casedetail.Subject}" disabled="true"/>
+                            </div>
+                        </div>
+                </div>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="casestatus">Status</label>
+                            <div class="slds-form-element__control">
+                                <input type="text" class="slds-input" aura:id='casestatus' value="{!v.casedetail.Status}" disabled="true"/>
+                            </div>
+                        </div>
+                </div>
+                <!--<div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="policyType">Dated</label>
+                            <div class="slds-form-element__control">
+                                <input type="datetime-local" class="slds-input" aura:id='casedate' disabled="true" value="{!v.casedetail.CreatedDate}"/>
+                            </div>
+                        </div>
+                </div>-->
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="casepriority">Priority</label>
+                            <div class="slds-form-element__control">
+                                <input type="text" class="slds-input" aura:id='casepriority' value="{!v.casedetail.Priority}" disabled="true"/>
+                            </div>
+                        </div>
+                </div>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="caseaccount">Account</label>
+                            <div class="slds-form-element__control">
+                                <input type="text" class="slds-input" aura:id='caseaccount' value="{!v.casedetail.Account.Name}" disabled="true"/>
+                            </div>
+                        </div>
+                </div>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="casecontact">Contact</label>
+                            <div class="slds-form-element__control">
+                                <input type="text" class="slds-input" aura:id='casecontact' value="{!v.casedetail.Contact.Name}" disabled="true"/>
+                            </div>
+                        </div>
+                </div>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="caseinsurancepolicy">Insurance Policy</label>
+                            <div class="slds-form-element__control">
+                                <input type="text" class="slds-input" aura:id='caseinsurancepolicy' value="{!v.casedetail.Insurance_Policy__r.Name}" disabled="true"/>
+                            </div>
+                        </div>
+                </div>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_6-of-12 slds-medium-size_6-of-12
+                            slds-small-size_12-of-12">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="casedescription">Description</label>
+                            <div class="slds-form-element__control">
+                                <textarea aura:id="casedescription" disabled="true" value="{!v.casedetail.Description}" class="slds-textarea" rows="1" cols="1"></textarea>
+                            </div>
+                        </div>
+                </div>
+                
+                
+            </div>
+        </div>
+    </section>
+</aura:component>

@@ -1,0 +1,23 @@
+<aura:component implements ="forceCommunity:availableForAllPageTypes" access="GLOBAL">
+	<ltng:require styles="{!$Resource.NSurePortalAllCSS}"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <lightning:navigation aura:id="navService"/>
+    <div class="main-container">
+        <div id="headernav">
+            <div class="logo"><a href="#" onclick="{!c.openHome}"><img src="{!$Resource.NSurePortalLogo}" style="box-sizing:unset !important;"></img></a></div>
+            <ul class="dropdown" aura:id="dropdown">
+                <li><a href="#" onclick="{!c.openHome}" aura:id="Home">Home</a></li>
+                <li><a href="#">Application</a></li>
+                <li><a href="#" onclick="{!c.openAccount}" aura:id="Account">Account</a></li>
+                <li><a href="#" onclick="{!c.openClaim}" aura:id="Claim">Claim</a></li>
+                <li><a href="#" onclick="{!c.openSupport}" aura:id="Support">Support</a></li>
+                
+            </ul>
+            <ul class="icons-new">
+                <li><lightning:icon iconName="utility:notification" size="x-small"/></li>
+                <li><lightning:icon iconName="utility:user" size="x-small"/></li>
+            </ul>
+        </div>
+            <img src="{!$Resource.NSurePortalMenuDropDown}" class="nenu-img" onclick="{!c.showSmallMenu}" aura:id="nenu-img"></img>
+    </div>
+</aura:component>

@@ -1,0 +1,54 @@
+<aura:component implements ="forceCommunity:availableForAllPageTypes" access="GLOBAL" controller="AutomobileWelcomeScreenCtrl">
+	<ltng:require styles="{!$Resource.NSurePortalAllCSS}"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="InsurancePolicies" type="InsurancePolicy[]" />
+    <aura:attribute name="default_contact" type="Contact" />
+    <lightning:navigation aura:id="navService"/> 
+     <section class="table-acount" >
+        <div class="new-table new-account-table" >
+            <h2> Your Policies</h2>
+
+            <table  id="customers">
+                <tr>
+                    <th>Policy#</th>
+                    <th>Type</th>
+                    <th>ReNewall Date </th>
+                    <th>Name Insured</th>
+                    <th>Premium</th>
+                    <th>Status</th>
+                </tr>
+                <aura:iteration items="{!v.InsurancePolicies}" var="item">
+                <tr>
+                    <td><a href="#" data-id ="{!item.Id}" onclick="{!c.handleSelect}">{!item.Name}</a></td>
+                    <td>{!item.PolicyType}</td>
+                    <td><ui:outputDate value="{!item.RenewalDate}"/></td>
+                    <td>{!item.NameInsured.Name}</td>
+                    <td>${!item.PremiumAmount}</td>
+                    <td>{!item.Status}</td>
+                </tr>
+                </aura:iteration>
+                
+            </table>
+
+
+
+        </div>
+
+        <div class="acount-details" >
+
+            <h2 >Account Details</h2>
+            <div class="dob" >
+                <h3>DOB</h3>
+                <p ><ui:outputDate value="{!v.default_contact.Birthdate}"/></p>
+            </div>
+            <div class="email">
+                <h3>Email</h3>
+                <p >{!v.default_contact.Email}</p>
+            </div>
+            <div class="address">
+                <h3>Home Address</h3>
+                <p>{!v.default_contact.Addressee__c}</p>
+            </div>
+        </div>
+</section>
+</aura:component>

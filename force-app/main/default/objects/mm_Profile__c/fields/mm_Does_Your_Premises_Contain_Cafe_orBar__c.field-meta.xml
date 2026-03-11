@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>mm_Does_Your_Premises_Contain_Cafe_orBar__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>Does Your Premises Contain a Cafe, Restaurant or a Bar</inlineHelpText>
+    <label>Does Your Premises Contain Cafe or Bar</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>
